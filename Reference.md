@@ -42,6 +42,8 @@ It defines the following **modifiers**
 Additional methods (which do **not** return `self`): 
 * **`ready(self, automation_instance)`** is called by the newly initialized Automation instance to bind the nodes to the instance. Typically, there is no need to call it from other apps.
 * **`get_automation_name(self)`:** returns the (dotted) name of the Automation instance class the node is bound to. Automations are identified by this name.
+* **`resolve(self, value)`:** resolves the value to the node's automation property if `value` is either a `This` object or a string with the name of a node's automation property.
+
 
 **`flow.Node` is never directly used in any automation,** since it is a base class.
 
