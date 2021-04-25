@@ -43,7 +43,7 @@ It defines the following **modifiers**
 **Properties**
 * **`.data`**: references a JsonField of the node's automation instance. Each instance of an automation can carry additional data in form of a JsonField. This data is shared by all nodes of the automation. The node's property returns the common JsonField. Any changes in the field need to be saved using `.data.save()` or they might be lost.
 
-Attached model objects will be referenced by their id in the `.data` property. Beyond this the automation may use the data field to safe its state in any way it prefers **as long as the dict is json serializable**. This excludes `datetime` objects or `timedelta` objects.
+  Attached model objects will be referenced by their id in the `.data` property. Beyond this the automation may use the data field to safe its   state in any way it prefers **as long as the dict is json serializable**. This excludes `datetime` objects or `timedelta` objects.
 
 **Additional methods** (which do **not** return `self`): 
 * **`ready(self, automation_instance)`** is called by the newly initialized Automation instance to bind the nodes to the instance. Typically, there is no need to call it from other apps.
