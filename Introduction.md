@@ -19,4 +19,11 @@ The implementation is done with a few objectives in mind:
 
 * **Lightweight:** Django-automations builds on proven Django elements: 
 * **Python syntax:** Just like models are Python classes, automations are Python classes build in a similar way (from Nodes in stead of ModelFields)
-* **Easy extensibility:** To keep the core light, it is designed to allow for easy customization in a project. 
+* **Easy extensibility:** To keep the core light, it is designed to allow for easy customization in a project.
+
+## Benefits
+* **Transparency:** Business logic in one place
+* **Maintainability:** Changes in business logic do not happen in several models or views, just in `automations.py`.
+* **Time savings:** Less code to write
+
+Enjoy!
