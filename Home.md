@@ -1,4 +1,11 @@
 Welcome to the django-automations wiki!
 
+* [Introduction](introduction)
 
-[Reference guide](reference)
+* Tutorial: Setting up a simple automation
+
+* Core concepts
+
+* How to automate marketing processes
+
+* [Reference guide](reference)
