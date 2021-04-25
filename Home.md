@@ -1,3 +1,4 @@
 Welcome to the django-automations wiki!
 
-Reference
+
+[Reference guide](reference)
