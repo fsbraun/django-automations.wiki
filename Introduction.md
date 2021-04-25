@@ -18,7 +18,7 @@ The objective is to integrate and automate business processes with less code. Ce
 The implementation is done with a few objectives in mind:
 
 * **Lightweight:** Django-automations builds on proven Django elements: 
-* **Python syntax:** Just like models are Python classes, automations are Python classes build in a similar way (from Nodes in stead of ModelFields)
+* **Python syntax:** Just like models are Python classes, automations are Python classes built in a similar way (from Nodes in stead of ModelFields)
 * **Easy extensibility:** To keep the core light, it is designed to allow for easy customization in a project.
 
 ## Benefits
