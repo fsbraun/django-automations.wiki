@@ -1,17 +1,54 @@
 # Welcome to the django-automations reference guide
 ## flow.Automation
+## flow.This and flow.this
+
+Nodes for an automation are specified as class properties. To refer to other notes in the definition of a node Django-automations offers two options:
+
+1. **Reference by string literal**: `.Next("next_node")` will continue the automation with the node named `next_node`
+2. **Reference using the global `This` object instance `this`**: `.Next(this.next_node)` refers to the Automation objects `next_node` property. Since the classes' properties are not accessible at definition time the this object buffers the reference. It is resolved when an instance is created and executed.
+
+The `this` object serves to avoid unnecessary strings and keep the automation definition less bloated with strings. To use the global `this` instance use `from automations.flow import this`. Alternatively define your own app-specific `this`:
+
+
+    from automations import flow
+
+    this = flow.This()
+
+    class TestAutomation(flow.Automation):
+        singleton = True
+
+        start = flow.Execute(this.worker_job).Next(this.next). # this notation
+        next = flow.Execute("worker_job").Next("start")  # notation with string literals
+        
+        def worker_job(self, task_instance):
+            ...
+
+
 ## flow.Node
-`flow.Node` is the base class for all nodes. **It is never directly used in any automation.**
+
+    flow.Node()
+
+
+`flow.Node` is the base class for all nodes. Modifiers return `self`, i.e., they can be chained as in Javascript. `SomeNode().AsSoonAs(this.ready).Next(this.end)` is a valid node with two modifiers.
 
 ### Modifiers for all nodes
 
 It defines the following **modifiers**
-* `.Next(node)` sets the node to continue with after finishing this node. If omitted the automation continues with the chronologically next node of the class. `.Next` resembles a goto statement.
-* `.AsSoonAs(condition)` waits for condition before continuing the automation. If condition is `False` the automation is interrupted and `condition` is checked the next time the automation instance is run.
-* `.AfterWaitingUntil(datetime)` stops the automation until the specific datetime has passed. Note that depending on how the scheduler runs the automation there might be a significant time slip between `datetime` and the real execution time. It is only guaranteed that the node is not executed before. `datetime` may be a callable.
-* `.AfterPausingFor(timedelta)` stops the automation for a specific amount of time. This is equivalent to `.AfterWaitingUntil(lambda x: now()+timedelta)`.
+* **`.Next(node)`** sets the node to continue with after finishing this node. If omitted the automation continues with the chronologically next node of the class. `.Next` resembles a goto statement. `.Next` takes a string or a `This` object as a parameter. A string denotes the name of the next node. The this object allows for a different syntax. `.Next("next_node")` and `this.next_node` are equivalent.
+* **`.AsSoonAs(condition)`** waits for condition before continuing the automation. If condition is `False` the automation is interrupted and `condition` is checked the next time the automation instance is run.
+* **`.AfterWaitingUntil(datetime)`** stops the automation until the specific datetime has passed. Note that depending on how the scheduler runs the automation there might be a significant time slip between `datetime` and the real execution time. It is only guaranteed that the node is not executed before. `datetime` may be a callable.
+* **`.AfterPausingFor(timedelta)`** stops the automation for a specific amount of time. This is equivalent to `.AfterWaitingUntil(lambda x: now()+timedelta)`.
 
-### flow.End
+Additional methods (which do **not** return `self`): 
+* **`ready(self, automation_instance)`** is called by the newly initialized Automation instance to bind the nodes to the instance. Typically, there is no need to call it from other apps.
+* **`get_automation_name(self)`:** returns the (dotted) name of the Automation instance class the node is bound to. Automations are identified by this name.
+
+**`flow.Node` is never directly used in any automation,** since it is a base class.
+
+
+    flow.End
+
+
 `flow.End` ends an automation. All finite automations need an `.End()` node. 
 
 ### flow.Repeat
