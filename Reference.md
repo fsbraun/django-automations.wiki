@@ -12,7 +12,7 @@ The `this` object serves to avoid unnecessary strings and keep the automation de
 
     from automations import flow
 
-    this = flow.This()
+    this = flow.This()  # or from automations.flow import this
 
     class TestAutomation(flow.Automation):
         singleton = True
