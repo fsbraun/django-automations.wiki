@@ -1,4 +1,4 @@
-Welcome to the django-automations wiki!
+Welcome to the django-automations wiki, its documentation for the time being.
 
 * [Introduction](introduction)
 
