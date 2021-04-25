@@ -25,5 +25,6 @@ The implementation is done with a few objectives in mind:
 * **Transparency:** Business logic in one place
 * **Maintainability:** Changes in business logic do not happen in several models or views, just in `automations.py`.
 * **Time savings:** Less code to write
+* **Extendability:** Automations can be extended while "running" as long as the names of existing states remain the same.
 
 Enjoy!
