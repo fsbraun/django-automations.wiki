@@ -103,3 +103,9 @@ The `.OnError(next_node)` modifier defines a node to continue with in case the E
     flow.Join()
 
 `flow.Join()` stops the automation until all paths spawned by the same `flow.Split()` have arrived at this node. 
+
+** flow.get_automations(app=None)
+
+`flow.get_automations` returns either all automations in the current project (including those in dependencies if they are loaded). All modules named `automations.py` are searched. If the `app` parameter is given only `app.automations` is searched.
+
+The result is a list of tuples, the first one being the automations dotted path, the second one its human readably name. It differs only from the path if `verbose_name` is set in the automations `Meta` subclass.
