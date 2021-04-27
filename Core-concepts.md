@@ -18,3 +18,33 @@ At this point in time Django automations does not offer undoing a task.
 ## Gateways
 
 Gateways change the flow of an automation, e.g., depending on a codition. The `Split()`/`Join()` gateway allows to parallelize the automation.
+
+# Example
+![Email automation](https://upload.wikimedia.org/wikipedia/commons/c/c0/BPMN-DiscussionCycle.jpg)
+
+This process can be translated into an automation like this
+
+    class IssueDiscussion(flow.Automation):
+        issue_list = models.IssueList
+
+        start =         flow.Execute(this.publish_announcement)
+        parallel =      flow.Split().Next(this.moderation).Next(this.warning).Next(this.conf_call)
+
+        moderation =    flow.If(this.no_new_mails).Then(this.repeat)
+        moderate =      flow.Form(forms.MailModeration).Group(name='Moderators')
+        repeat =        (flow.If(this.moderation_deadline_reached)
+                            .Then(this.join)
+                            .Else(this.moderation)
+                        ).AfterPausingFor(datetime.timedelta(hours=1))
+
+        warning =       (flow.Execute(this.send_deadline_warning)
+                            .AfterPausingFor(datetime.timedelta(days=6))
+                            .Next(this.join))
+
+        conf_call =     flow.If(this.conf_call_this_week).Then(this.moderate_call).Else(this.join)
+        moderate_call = flow.Execute(this.block_calendar)
+
+        join          = flow.Join()
+        evaluate      = flow.Execute(this.evaluate)
+        end           = flow.End()
+
