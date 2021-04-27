@@ -1,6 +1,6 @@
 # Table of contents
 
-* [Introduction](Introduction-to-automations)
+* [Introduction to automations](Introduction-to-automations)
 
 * Tutorial: Setting up a simple automation
 
