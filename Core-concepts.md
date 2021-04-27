@@ -19,7 +19,10 @@ At this point in time Django automations does not offer undoing a task.
 
 Gateways change the flow of an automation, e.g., depending on a codition. The `Split()`/`Join()` gateway allows to parallelize the automation.
 
-# Example
+# Example issue discussion cycle
+
+Assume you have a Django app that collects issues on a list and each week it creates an issue list for discussion.
+
 ![Email automation](https://upload.wikimedia.org/wikipedia/commons/c/c0/BPMN-DiscussionCycle.jpg)
 
 This process can be translated into an automation like this
