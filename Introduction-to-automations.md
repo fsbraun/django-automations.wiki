@@ -78,4 +78,4 @@ Modifiers for all nodes (with the exception for `flow.Form` and `flow.ModelForm`
 * **`.AfterWaitingUntil(datetime)`** stops the automation until the specific datetime has passed. Note that depending on how the scheduler runs the automation there might be a significant time slip between `datetime` and the real execution time. It is only guaranteed that the node is not executed before. `datetime` may be a callable.
 * **`.AfterPausingFor(timedelta)`** stops the automation for a specific amount of time. This is equivalent to `.AfterWaitingUntil(lambda x: now()+timedelta)`.
 
-Other nodes implement additional modifiers, e.g., `.Then()` and `.Else()` in the `If()` node.
+Other nodes implement additional modifiers, e.g., `.Then()` and `.Else()` in the `If()` node. A different example is `.OnError(next_node)` in the `flow.Execute()` node which defines where to jump should the execution of the specified method raise an exception.
