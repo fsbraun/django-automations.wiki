@@ -90,7 +90,7 @@ Subclass `flow.Execute` to create your own executable nodes, e.g. `class SendEMa
 `flow.If(condition)` is a conditional node which needs at least the `.Then()` modifier and optionally can contain an `.Else()` modifier. 
 
 * **`.Then(parameter)`** contains either a callable that is Executed (see `flow.Execute`) or a reference to another node where the automation is continued, if the condition is `True`. 
-* `.Else(parameter)` specifies what is to be done in case the condition is `False`. If it is omitted the automation continues with the next node.
+* **`.Else(parameter)`** specifies what is to be done in case the condition is `False`. If it is omitted the automation continues with the next node.
 
 ***
 
