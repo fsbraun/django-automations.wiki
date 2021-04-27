@@ -80,6 +80,15 @@ Modifiers for all nodes (with the exception for `flow.Form` and `flow.ModelForm`
 
 Other nodes implement additional modifiers, e.g., `.Then()` and `.Else()` in the `If()` node. A different example is `.OnError(next_node)` in the `flow.Execute()` node which defines where to jump should the execution of the specified method raise an exception.
 
+### Node inheritance
+
+Especially the `flow.Execute` node can be easily subclassed to create specific and speaking nodes. E.g., in the above example it might be useful to create a node `SendMail`:
+
+    class SendMail(flow.Execute):
+        def method(self, task, mail_id):
+            """here goes the code to be executed"""
+
+
 ## Meta options
 Similarly to Django's meta options, Django Automations allows to define verbose names for each automation. 
 
