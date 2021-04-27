@@ -66,9 +66,9 @@ It defines the following **modifiers**
     flow.Repeat
 
 `flow.Repeat` allows for repetitive automations (which do not need an `.End()` node. The repetition patter is described by **modifiers**:
-* `.EveryDayAt(hour, minute)` for daily automations which need to run at a certain hour and minute.
-* `.EveryHour(no_of_hours=1)` for hourly automations or automations that need to run every `no_of_hours` hour.
-* `.EveryNMinutes(minutes)` for regular automations that need to run every `minutes` minutes.
+* **`.EveryDayAt(hour, minute)`** for daily automations which need to run at a certain hour and minute.
+* **`.EveryHour(no_of_hours=1)`** for hourly automations or automations that need to run every `no_of_hours` hour.
+* **`.EveryNMinutes(minutes)`** for regular automations that need to run every `minutes` minutes.
 
 
 ***
