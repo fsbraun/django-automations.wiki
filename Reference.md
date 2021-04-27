@@ -81,13 +81,16 @@ It defines the following **modifiers**
 
 Subclass `flow.Execute` to create your own executable nodes, e.g. `class SendEMail(flow.Execute)`. Implement a method named `method`. It gets passed a `task_instance` and all parameters of the node.
 
-The `.OnError(next_node)` modifier defines a node to continue with in case the Execute node fails with an exception. 
+* **`.OnError(next_node)`** modifier defines a node to continue with in case the Execute node fails with an exception. 
 
 *** 
 
     flow.If
 
-`flow.If(condition)` is a conditional node which needs at least the `.Then()` modifier and optionally can contain an `.Else()` modifier. The  `.Then` modifier notes either a callable that is Executed (see `flow.Execute`) or another node where the automation is continued, if the condition is `True`. Correspondingly the `.Else` modifiers specifies what is to be done in case the condition is `False`. If it is omitted the automation continues with the next node.
+`flow.If(condition)` is a conditional node which needs at least the `.Then()` modifier and optionally can contain an `.Else()` modifier. 
+
+* **`.Then(parameter)`** contains either a callable that is Executed (see `flow.Execute`) or a reference to another node where the automation is continued, if the condition is `True`. 
+* `.Else(parameter)` specifies what is to be done in case the condition is `False`. If it is omitted the automation continues with the next node.
 
 ***
 
@@ -119,7 +122,7 @@ The `flow.Form` has two extra modifiers to assign the task to a user or a group 
 
 If both are given both the user and any user of the group can process the form. At least one of the two modifiers is required. The `*kwargs` are used to identify the user/group by passing them to the `User` model. Examples might be `.User(id=1)`, `.User(username='admin')` or `.Group(name='Management')`. 
 
-The automation will continue as soon as the form is submitted and validated. 
+The automation will continue as soon as the form is submitted and validated, i.e. in the request response cycle. If you need to execute an action after this step consider using a threaded `Execute()` not to keep the user waiting for too long.
 
 
 # flow.get_automations(app=None)
