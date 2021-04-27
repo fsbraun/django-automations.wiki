@@ -112,7 +112,12 @@ The `.OnError(next_node)` modifier defines a node to continue with in case the E
 
 Also optional is `description`, a text that explains what the user is expected to do with the form, e.g., validate its entries.
 
-The `flow.Form` has two extra modifiers to assign the task to a user or a group of users: `.User(**kwargs)` and `.Group(**kwargs)`. IF both are given both the user and any user of the group can process the form. At least one of the two modifiers is required. The `*kwargs` are used to identify the user/group by passing them to the `User` model. Examples might be `.User(id=1)`, `.User(username='admin')` or `.Group(name='Management')`. 
+The `flow.Form` has two extra modifiers to assign the task to a user or a group of users: 
+
+* **`.User(**kwargs)`** assigns the form to a single user who will have to process it.
+* **`.Group(**kwargs)`** assigns the form to all members of a user group.
+
+If both are given both the user and any user of the group can process the form. At least one of the two modifiers is required. The `*kwargs` are used to identify the user/group by passing them to the `User` model. Examples might be `.User(id=1)`, `.User(username='admin')` or `.Group(name='Management')`. 
 
 The automation will continue as soon as the form is submitted and validated. 
 
