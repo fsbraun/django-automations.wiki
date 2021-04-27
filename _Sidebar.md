@@ -3,7 +3,7 @@
 
 * Tutorial: Setting up a simple automation
 
-* [Core concepts](Core concepts)
+* [Core concepts](Core-concepts)
 
 * How to automate marketing processes
 
