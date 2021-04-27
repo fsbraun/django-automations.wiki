@@ -1,4 +1,5 @@
 ### Table of contents
+* [Home](home)
 * [Introduction](introduction)
 
 * Tutorial: Setting up a simple automation
