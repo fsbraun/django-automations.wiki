@@ -79,3 +79,13 @@ Modifiers for all nodes (with the exception for `flow.Form` and `flow.ModelForm`
 * **`.AfterPausingFor(timedelta)`** stops the automation for a specific amount of time. This is equivalent to `.AfterWaitingUntil(lambda x: now()+timedelta)`.
 
 Other nodes implement additional modifiers, e.g., `.Then()` and `.Else()` in the `If()` node. A different example is `.OnError(next_node)` in the `flow.Execute()` node which defines where to jump should the execution of the specified method raise an exception.
+
+## Meta options
+Similarly to Django's meta options, Django Automations allows to define verbose names for each automation. 
+
+    class WebinarWorkflow(flow.Automation):
+        class Meta:
+            verbose_name = _("Webinar preparation")
+
+        start =             flow.Execute(this.init)
+        ...
