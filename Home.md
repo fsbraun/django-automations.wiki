@@ -4,7 +4,7 @@ Welcome to the django-automations wiki, its documentation for the time being.
 
 * Tutorial: Setting up a simple automation
 
-* [Core concepts](Core concepts)
+* [Core concepts](Core-concepts)
 
 * How to automate marketing processes
 
