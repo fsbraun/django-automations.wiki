@@ -103,6 +103,20 @@ The `.OnError(next_node)` modifier defines a node to continue with in case the E
 
 `flow.Join()` stops the automation until all paths spawned by the same `flow.Split()` have arrived at this node. 
 
+***
+
+
+    flow.Form(form, template_name=None, description="")
+
+`flow.Form()` represents a user interaction with a Django Form. The form's class is passed as `form`. It will be rendered using the optional `template_name`. If `template_name` is not provided, Django automations looks for the `default_template_name` property of the automation class. Use the `default_template_name` property if all forms of an automation share the same template.
+
+Also optional is `description`, a text that explains what the user is expected to do with the form, e.g., validate its entries.
+
+The `flow.Form` has two extra modifiers to assign the task to a user or a group of users: `.User(**kwargs)` and `.Group(**kwargs)`. IF both are given both the user and any user of the group can process the form. At least one of the two modifiers is required. The `*kwargs` are used to identify the user/group by passing them to the `User` model. Examples might be `.User(id=1)`, `.User(username='admin')` or `.Group(name='Management')`. 
+
+The automation will continue as soon as the form is submitted and validated. 
+
+
 # flow.get_automations(app=None)
 
 `flow.get_automations` returns either all automations in the current project (including those in dependencies if they are loaded). All modules named `automations.py` are searched. If the `app` parameter is given only `app.automations` is searched.
