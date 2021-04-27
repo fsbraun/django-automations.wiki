@@ -1,6 +1,5 @@
-# Welcome to the django-automations reference guide
-## flow.Automation
-## flow.This and flow.this
+# flow.Automation
+# flow.This and flow.this
 
 Nodes for an automation are specified as class properties. To refer to other notes in the definition of a node Django-automations offers two options:
 
@@ -24,14 +23,14 @@ The `this` object serves to avoid unnecessary strings and keep the automation de
             ...
 
 
-## flow.Node
+# flow.Node
 
     flow.Node()
 
 
 `flow.Node` is the base class for all nodes. Modifiers return `self`, i.e., they can be chained as in Javascript. `SomeNode().AsSoonAs(this.ready).Next(this.end)` is a valid node with two modifiers.
 
-### Modifiers for all nodes
+## Modifiers for all nodes
 
 It defines the following **modifiers**
 * **`.Next(node)`** sets the node to continue with after finishing this node. If omitted the automation continues with the chronologically next node of the class. `.Next` resembles a goto statement. `.Next` takes a string or a `This` object as a parameter. A string denotes the name of the next node. The this object allows for a different syntax. `.Next("next_node")` and `this.next_node` are equivalent.
@@ -104,7 +103,7 @@ The `.OnError(next_node)` modifier defines a node to continue with in case the E
 
 `flow.Join()` stops the automation until all paths spawned by the same `flow.Split()` have arrived at this node. 
 
-## flow.get_automations(app=None)
+# flow.get_automations(app=None)
 
 `flow.get_automations` returns either all automations in the current project (including those in dependencies if they are loaded). All modules named `automations.py` are searched. If the `app` parameter is given only `app.automations` is searched.
 
