@@ -18,6 +18,8 @@ Before using the Django automations app, you need to install the package using p
         'automations',
     )
 
+Finally, run `python manage.py migrate automations` to create Django Automations' database tables.
+
 ## Simple example: WebinarWorkflow
 
 This automation executes four consecutive tasks before terminating. These tasks have a timely pattern: The reminder is only sent shortly before the webinar begins. The replay offer is sent after the webinar, 2.5 hours after the reminder.
