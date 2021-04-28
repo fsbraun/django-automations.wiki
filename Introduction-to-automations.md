@@ -90,7 +90,7 @@ Especially the `flow.Execute` node can be easily subclassed to create specific a
 
 
 ## Meta options
-Similarly to Django's meta options, Django Automations allows to define verbose names for each automation. 
+Similar to Django's meta options, Django Automations allows to define verbose names for each automation. 
 
     class WebinarWorkflow(flow.Automation):
         class Meta:
