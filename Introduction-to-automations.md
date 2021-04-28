@@ -98,3 +98,5 @@ Similarly to Django's meta options, Django Automations allows to define verbose 
 
         start =             flow.Execute(this.init)
         ...
+
+Verbose names can appear in Django Automations' views. If no verbose name is given the standard name "Automation " plus the class name is used. In this example it is `Automation WebinarWorkflow`.
